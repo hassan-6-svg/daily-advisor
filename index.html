@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartCity Budget AI</title>
+<meta name="description" content="Smart offline-first monthly salary planner with payday cycles, weekday/weekend daily plans, mandatory & optional monthly items, and Thinking AI advisor.">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#4338CA" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SC Budget">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="light dark">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-dashboard" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 2.5v3.5M16 2.5v3.5M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 13.5h3v3H8z" fill="currentColor"/></symbol>
+  <symbol id="icon-log" viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4a1 1 0 0 0 1 1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 13h8M8 17h8M8 9h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="icon-checklist" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 2.2 2.2L16 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-ai" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="icon-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.9-1.3-2-3.4-2.2.7a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.5 2.5a7.5 7.5 0 0 0-2.6 1.5l-2.2-.7-2 3.4L4.6 10.5a7.6 7.6 0 0 0 0 3L2.7 14.8l2 3.4 2.2-.7a7.5 7.5 0 0 0 2.6 1.5l.5 2.5h4l.5-2.5a7.5 7.5 0 0 0 2.6-1.5l2.2.7 2-3.4-1.9-1.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.5 8.5 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="icon-chev-left" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-chev-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19 9.2a1.5 1.5 0 0 0 0-2.1l-2.1-2.1a1.5 1.5 0 0 0-2.1 0L4 15.8V20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" fill="currentColor"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="currentColor"/></symbol>
+  <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4.2M12 17.2h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.3 2.3 2.3L16 9.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.2M12 7.8h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="icon-home-key" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.3" cy="13.3" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="icon-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 11h16M7 19v1.3M17 19v1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="13.6" r=".9" fill="currentColor"/><circle cx="16" cy="13.6" r=".9" fill="currentColor"/></symbol>
+  <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5v5.8c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V5.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2H18a1.5 1.5 0 0 0 1.4-1L21 9H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.2" fill="currentColor"/><circle cx="17" cy="20" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="icon-plug" viewBox="0 0 24 24"><path d="M8 3v4M16 3v4M6 7h12l-1 5a5 5 0 0 1-5 4h0a5 5 0 0 1-5-4L6 7ZM12 16v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5v-13Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M7 5c0-1 1-1.5 1-2.5M11 5c0-1 1-1.5 1-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-96.png" alt="" class="brand-mark" width="32" height="32">
+      <span class="brand-name">SmartCity<br>Budget&nbsp;AI</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-install" class="icon-btn" aria-label="Install app" hidden><svg width="20" height="20"><use href="#icon-download"/></svg></button>
+      <button id="btn-theme" class="icon-btn" aria-label="Toggle dark or light theme"><svg width="20" height="20"><use href="#icon-sun" id="theme-icon-use"/></svg></button>
+      <button id="btn-settings" class="icon-btn" aria-label="Open settings"><svg width="20" height="20"><use href="#icon-gear"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ============ MAIN VIEWS ============ -->
+  <main id="main">
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <section id="view-dashboard" class="view" data-view="dashboard">
+
+      <div class="hero">
+        <svg class="hero-skyline" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="26" width="34" height="34"/><rect x="38" y="14" width="26" height="46"/>
+          <rect x="68" y="32" width="30" height="28"/><rect x="102" y="6" width="22" height="54"/>
+          <rect x="128" y="22" width="36" height="38"/><rect x="168" y="36" width="24" height="24"/>
+          <rect x="196" y="12" width="28" height="48"/><rect x="228" y="28" width="32" height="32"/>
+          <rect x="264" y="4" width="20" height="56"/><rect x="288" y="24" width="30" height="36"/>
+          <rect x="322" y="34" width="26" height="26"/><rect x="352" y="16" width="24" height="44"/>
+          <rect x="378" y="30" width="22" height="30"/>
+        </svg>
+        <div class="hero-top-row">
+          <p class="hero-label">Today&rsquo;s safe-to-spend</p>
+          <span class="hero-day-pill" id="hero-day-pill" hidden>Weekday</span>
+        </div>
+        <p class="hero-amount" id="hero-amount">&mdash;</p>
+        <p class="hero-sub" id="hero-sub">Finish setup to see your daily limit</p>
+        <p class="hero-surplus-note" id="hero-surplus-note" hidden></p>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <div class="hero-tomorrow">
+          <span id="hero-tomorrow-label">Tomorrow, if today goes to plan</span>
+          <strong id="hero-tomorrow-amount">&mdash;</strong>
+        </div>
+      </div>
+
+      <div class="month-progress-row">
+        <span id="month-progress-label">&mdash;</span>
+        <div class="month-progress-track"><div class="month-progress-fill" id="month-progress-fill"></div></div>
+      </div>
+
+      <div class="pace-strip" id="dash-pace-strip">
+        <div class="pace-card">
+          <span class="muted small">Weekday target</span>
+          <strong class="tabular" id="dash-weekday-target">&mdash;</strong>
+        </div>
+        <div class="pace-card weekend">
+          <span class="muted small" id="dash-weekend-label">Weekend target</span>
+          <strong class="tabular" id="dash-weekend-target">&mdash;</strong>
+        </div>
+        <div class="pace-card">
+          <span class="muted small">Cycle pool left</span>
+          <strong class="tabular" id="dash-pool-left">&mdash;</strong>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Variable spending</h2>
+          <div style="display:flex;gap:.7rem;align-items:center;">
+            <span class="muted small" id="variable-pool-total">&mdash;</span>
+            <button class="link-btn" id="btn-open-daily-plan">Daily Plan &rarr;</button>
+          </div>
+        </div>
+        <div class="skyline-bars" id="skyline-bars" role="list"></div>
+      </section>
+
+      <section class="section" id="section-ratio">
+        <h2>Rent-to-income ratio</h2>
+        <div class="ratio-gauge">
+          <div class="ratio-track">
+            <div class="ratio-fill" id="ratio-fill"></div>
+            <div class="ratio-marker" style="left:35%" title="35% guideline"></div>
+          </div>
+          <div class="ratio-scale"><span>0%</span><span>35%</span><span>70%+</span></div>
+        </div>
+        <p class="ratio-text" id="ratio-text">Finish setup to see this</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Bills this cycle</h2>
+          <button class="link-btn" id="btn-manage-bills">Manage</button>
+        </div>
+        <div class="bill-strip" id="bill-strip"></div>
+      </section>
+
+      <section class="section">
+        <h2>Budget vs. actual</h2>
+        <canvas id="chart-budget-actual" height="220" role="img" aria-label="Budget versus actual spending by category"></canvas>
+      </section>
+
+      <section class="section">
+        <h2>Where it&rsquo;s going</h2>
+        <div class="donut-wrap">
+          <canvas id="chart-distribution" width="220" height="220" role="img" aria-label="Spending distribution by category"></canvas>
+          <ul class="legend" id="chart-distribution-legend"></ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Fixed commitments</h2>
+        <div class="ledger-list" id="fixed-list"></div>
+      </section>
+
+    </section>
+
+    <!-- ---------- DAILY PLAN (NEW) ---------- -->
+    <section id="view-plan" class="view" data-view="plan" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Daily Spending Plan</h2>
+          <p class="muted small" id="plan-cycle-sub">&mdash;</p>
+        </div>
+        <span class="badge badge-paid" id="plan-pace-badge">Smart Pace</span>
+      </div>
+
+      <div class="plan-controls">
+        <div class="plan-control-cell">
+          <label for="plan-weekend-days">Weekend days</label>
+          <select id="plan-weekend-days">
+            <option value="sat-sun">Sat &amp; Sun</option>
+            <option value="fri-sat">Fri &amp; Sat</option>
+            <option value="fri-sun">Fri, Sat &amp; Sun</option>
+            <option value="sun">Sunday only</option>
+          </select>
+        </div>
+        <div class="plan-control-cell">
+          <label for="plan-weekend-boost">Weekend boost</label>
+          <select id="plan-weekend-boost">
+            <option value="1">1.0&times; (Equal daily)</option>
+            <option value="1.25">1.25&times; (+25%)</option>
+            <option value="1.5">1.5&times; (+50%)</option>
+            <option value="1.75">1.75&times; (+75%)</option>
+            <option value="2">2.0&times; (Double)</option>
+          </select>
+        </div>
+        <div class="plan-control-cell">
+          <label for="plan-pace-mode">Pace mode</label>
+          <select id="plan-pace-mode">
+            <option value="smart">Smart Pace (protect surplus)</option>
+            <option value="spread">Spread all remaining</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="today-plan-card" id="today-plan-card">
+          <div class="section-head">
+            <h3>Today&rsquo;s Recommended Plan</h3>
+            <span class="muted small" id="today-plan-date">&mdash;</span>
+          </div>
+          <div class="today-plan-stats">
+            <div><span class="muted small">Allowance</span><strong class="tabular" id="today-plan-allowance">&mdash;</strong></div>
+            <div><span class="muted small">Spent today</span><strong class="tabular" id="today-plan-spent">&mdash;</strong></div>
+            <div><span class="muted small">Left today</span><strong class="tabular" id="today-plan-left">&mdash;</strong></div>
+          </div>
+          <div class="today-split-list" id="today-split-list"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Day-by-Day Schedule</h2>
+          <select id="plan-filter" aria-label="Filter schedule" class="compact-select">
+            <option value="remaining">Remaining days</option>
+            <option value="all">Full cycle</option>
+            <option value="weekends">Weekends only</option>
+          </select>
+        </div>
+        <p class="muted small" style="margin-bottom:.6rem;">Tap any day to add a custom event budget (e.g. guests, trip, extra weekend outing) and the rest of the cycle adjusts automatically.</p>
+        <div class="ledger-list" id="daily-plan-list"></div>
+      </section>
+    </section>
+
+    <!-- ---------- MONTHLY ITEMS & ESSENTIALS ---------- -->
+    <section id="view-checklist" class="view" data-view="checklist" hidden>
+
+      <div class="section-head sticky-head">
+        <div>
+          <h2>Monthly Items &amp; Needs</h2>
+          <p class="muted small" id="checklist-sub">All mandatory &amp; optional monthly items</p>
+        </div>
+        <div class="checklist-actions">
+          <button class="icon-btn" id="btn-sync-items" aria-label="Sync fixed items to budget" title="Sync rent/utilities/education from items">
+            <svg width="18" height="18"><use href="#icon-wallet"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-regenerate-checklist" aria-label="Refresh full item catalog" title="Refresh full item catalog">
+            <svg width="18" height="18"><use href="#icon-sparkle"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-reset-checks" aria-label="Uncheck all items" title="Uncheck all for new cycle">
+            <svg width="18" height="18"><use href="#icon-checklist"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="items-summary-card" id="items-summary-card">
+        <div class="items-summary-grid">
+          <div><span class="muted small">Mandatory</span><strong class="tabular" id="items-mandatory-total">&mdash;</strong></div>
+          <div><span class="muted small">Optional</span><strong class="tabular" id="items-optional-total">&mdash;</strong></div>
+          <div><span class="muted small">Total Planned</span><strong class="tabular" id="items-combined-total">&mdash;</strong></div>
+        </div>
+        <p class="small muted" id="items-plan-status" style="margin:.45rem 0 0;"></p>
+      </div>
+
+      <div class="pill-tabs" id="items-filter-tabs">
+        <button type="button" class="pill-tab active" data-item-filter="all">All</button>
+        <button type="button" class="pill-tab" data-item-filter="mandatory">Mandatory</button>
+        <button type="button" class="pill-tab" data-item-filter="optional">Optional</button>
+        <button type="button" class="pill-tab" data-item-filter="unchecked">Need to buy</button>
+      </div>
+
+      <form id="checklist-add-form" class="checklist-add-card" autocomplete="off">
+        <div class="quick-add-row">
+          <input id="ci-name" placeholder="Manually add any item (e.g. Gym, Medicine, Rice)" required maxlength="50">
+          <input id="ci-cost" type="number" inputmode="decimal" min="0" step="1" placeholder="Est. cost" style="max-width:6.5rem">
+        </div>
+        <div class="quick-add-row">
+          <select id="ci-category" aria-label="Item group"></select>
+          <select id="ci-priority" aria-label="Importance" style="max-width:7.2rem">
+            <option value="mandatory">Mandatory</option>
+            <option value="optional">Optional</option>
+          </select>
+          <select id="ci-frequency" aria-label="Frequency" style="max-width:6.4rem">
+            <option value="Monthly">Monthly</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Daily">Daily</option>
+          </select>
+          <button type="submit" class="icon-btn btn-primary" aria-label="Add item"><svg width="18" height="18"><use href="#icon-plus"/></svg></button>
+        </div>
+      </form>
+
+      <div id="checklist-groups"></div>
+
+    </section>
+
+    <!-- ---------- DAILY LOG ---------- -->
+    <section id="view-log" class="view" data-view="log" hidden>
+
+      <form id="quick-add-form" class="quick-add" autocomplete="off">
+        <div class="quick-add-row">
+          <input id="qa-item" name="item" placeholder="What did you buy?" required maxlength="60">
+          <div class="amount-field">
+            <span id="qa-currency-symbol" class="amount-symbol">Rs</span>
+            <input id="qa-amount" name="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" required>
+          </div>
+        </div>
+        <div class="quick-add-row">
+          <select id="qa-category" name="category" aria-label="Category"></select>
+          <input id="qa-date" name="date" type="date" aria-label="Date">
+          <button type="submit" class="btn-primary btn-add">
+            <svg width="18" height="18"><use href="#icon-plus"/></svg><span>Add</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="preset-row" id="preset-row">
+        <button type="button" class="preset-chip" data-preset="milk"><svg width="16" height="16"><use href="#icon-cart"/></svg>Milk &amp; bread</button>
+        <button type="button" class="preset-chip" data-preset="veg"><svg width="16" height="16"><use href="#icon-cart"/></svg>Vegetables</button>
+        <button type="button" class="preset-chip" data-preset="transit"><svg width="16" height="16"><use href="#icon-bus"/></svg>Transit / Fuel</button>
+        <button type="button" class="preset-chip" data-preset="snacks"><svg width="16" height="16"><use href="#icon-coffee"/></svg>Chai &amp; snacks</button>
+        <button type="button" class="preset-chip" data-preset="utility"><svg width="16" height="16"><use href="#icon-plug"/></svg>Utility bill</button>
+        <button type="button" class="preset-chip" data-preset="medicine"><svg width="16" height="16"><use href="#icon-shield"/></svg>Medicine</button>
+        <button type="button" class="preset-chip" data-preset="stationery"><svg width="16" height="16"><use href="#icon-book"/></svg>Education</button>
+      </div>
+
+      <div class="log-filter-row">
+        <button type="button" class="icon-btn" id="log-prev-month" aria-label="Previous month"><svg width="18" height="18"><use href="#icon-chev-left"/></svg></button>
+        <span id="log-month-label">&mdash;</span>
+        <button type="button" class="icon-btn" id="log-next-month" aria-label="Next month"><svg width="18" height="18"><use href="#icon-chev-right"/></svg></button>
+        <select id="log-category-filter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+
+      <div class="log-summary" id="log-summary"></div>
+
+      <div id="txn-list" class="ledger-list"></div>
+      <p id="txn-empty" class="empty-state" hidden>No transactions logged for this month yet. Use the form above to add your first one.</p>
+
+    </section>
+
+    <!-- ---------- AI ADVISOR (THINKING AI) ---------- -->
+    <section id="view-aiplan" class="view" data-view="aiplan" hidden>
+
+      <section class="section">
+        <h2>Budget health</h2>
+        <div class="health-row">
+          <div class="health-badge" id="health-badge">&mdash;</div>
+          <p class="muted" id="health-summary">Finish setup to get your first read-out.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Smart offline advisor</h2>
+        <div class="ledger-list" id="insight-list"></div>
+      </section>
+
+      <section class="section ai-deep-section">
+        <div class="section-head">
+          <h2>Thinking AI Financial Manager</h2>
+          <button class="link-btn" id="btn-open-ai">API &amp; Model Settings</button>
+        </div>
+        <p class="muted small" id="ai-active-status">Connect Gemini Thinking (3.8 Flash / 4 Argon), OpenAI, Groq, or OpenRouter. Keys stay only on your device.</p>
+
+        <div class="ai-action-grid">
+          <button class="btn-primary" id="btn-ai-full-plan">
+            <svg width="17" height="17"><use href="#icon-sparkle"/></svg><span>Full Monthly &amp; Daily Plan</span>
+          </button>
+          <button class="btn-secondary" id="btn-ai-audit-items">
+            <span>Audit Mandatory vs Optional</span>
+          </button>
+          <button class="btn-secondary" id="btn-ai-weekend-plan">
+            <span>Weekend &amp; Meal Strategy</span>
+          </button>
+        </div>
+
+        <form id="ai-chat-form" class="ai-chat-bar" autocomplete="off">
+          <input id="ai-chat-input" placeholder="Ask AI anything (e.g. How can I save 10k more this month?)" maxlength="200">
+          <button type="submit" class="btn-primary" id="btn-ai-chat-send">Ask AI</button>
+        </form>
+
+        <details id="ai-thoughts-wrap" class="ai-thoughts-box" hidden>
+          <summary>View AI Thinking Process (Reasoning Trace)</summary>
+          <div id="ai-thoughts-output" class="ai-thoughts-content"></div>
+        </details>
+
+        <div id="ai-plan-output" class="ai-result" hidden></div>
+
+        <button class="btn-secondary full" id="btn-apply-ai-plan" style="margin-top:.65rem;" hidden>
+          Apply AI Recommended Weekend Boost &amp; Adjustments
+        </button>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <button class="nav-btn active" data-view="dashboard" aria-current="page">
+      <svg width="21" height="21"><use href="#icon-dashboard"/></svg><span>Dashboard</span>
+    </button>
+    <button class="nav-btn" data-view="plan">
+      <svg width="21" height="21"><use href="#icon-calendar"/></svg><span>Daily Plan</span>
+    </button>
+    <button class="nav-btn" data-view="checklist">
+      <svg width="21" height="21"><use href="#icon-checklist"/></svg><span>Items</span>
+    </button>
+    <button class="nav-btn" data-view="log">
+      <svg width="21" height="21"><use href="#icon-log"/></svg><span>Daily Log</span>
+    </button>
+    <button class="nav-btn" data-view="aiplan">
+      <svg width="21" height="21"><use href="#icon-ai"/></svg><span>AI Advisor</span>
+    </button>
+  </nav>
+
+  <!-- ============ SETUP WIZARD ============ -->
+  <div id="wizard" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="wizard-title">
+    <div class="overlay-panel wizard-panel">
+      <div class="wizard-head">
+        <h2 id="wizard-title">Set up your budget</h2>
+        <button class="icon-btn" id="wizard-close" aria-label="Close setup" hidden><svg width="20" height="20"><use href="#icon-close"/></svg></button>
+      </div>
+      <div class="wizard-dots" id="wizard-dots">
+        <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+
+      <form id="wizard-form" novalidate>
+        <!-- STEP 1 -->
+        <div class="wizard-step" data-step="1">
+          <p class="wizard-intro">Enter your monthly income and when your salary month begins &mdash; so mid-month setups never compress a full month into 2 days.</p>
+          <div class="field">
+            <label for="w-currency">Currency</label>
+            <select id="w-currency">
+              <option value="PKR">PKR — Pakistani Rupee (Rs)</option>
+              <option value="USD">USD — US Dollar ($)</option>
+              <option value="INR">INR — Indian Rupee (₹)</option>
+              <option value="AED">AED — UAE Dirham (AED)</option>
+              <option value="EUR">EUR — Euro (€)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="w-salary">Monthly net salary</label>
+            <input id="w-salary" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 50000" required>
+          </div>
+          <fieldset class="chip-group">
+            <legend>Salary cycle</legend>
+            <label class="choice-chip"><input type="radio" name="w-cyclemode" value="payday"><span>Starts on Payday (30-day cycle)</span></label>
+            <label class="choice-chip"><input type="radio" name="w-cyclemode" value="calendar"><span>Calendar month (1st &ndash; End)</span></label>
+          </fieldset>
+          <div class="field" id="w-payday-wrap">
+            <label for="w-payday">Cycle start day (1&ndash;31) <button type="button" class="link-btn" id="btn-use-today-payday">Use today</button></label>
+            <input id="w-payday" type="number" min="1" max="31" placeholder="e.g. 20">
+          </div>
+          <p class="muted small" id="w-cycle-preview" style="margin:-.4rem 0 .8rem;"></p>
+          <div class="field">
+            <label for="w-prior-spent">Already spent earlier in this cycle? (optional)</label>
+            <input id="w-prior-spent" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+          </div>
+          <p class="field-error" id="err-step1" hidden></p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="wizard-step" data-step="2" hidden>
+          <p class="wizard-intro">Tell us about your household &amp; weekend spending style.</p>
+          <fieldset class="chip-group">
+            <legend>Living situation</legend>
+            <label class="choice-chip"><input type="radio" name="w-situation" value="single"><span>Single</span></label>
+            <label class="choice-chip"><input type="radio" name="w-situation" value="couple"><span>Couple</span></label>
+            <label class="choice-chip"><input type="radio" name="w-situation" value="family"><span>Family with kids</span></label>
+          </fieldset>
+          <fieldset class="chip-group">
+            <legend>City cost tier</legend>
+            <label class="choice-chip"><input type="radio" name="w-citytier" value="low"><span>Low cost</span></label>
+            <label class="choice-chip"><input type="radio" name="w-citytier" value="medium"><span>Medium cost</span></label>
+            <label class="choice-chip"><input type="radio" name="w-citytier" value="high"><span>High cost</span></label>
+          </fieldset>
+          <div class="field">
+            <label for="w-weekend-boost">Weekend daily budget boost</label>
+            <select id="w-weekend-boost">
+              <option value="1">Equal every day (1.0&times;)</option>
+              <option value="1.25">25% higher on weekends (1.25&times;)</option>
+              <option value="1.5">50% higher on weekends (1.5&times;)</option>
+              <option value="2">Double on weekends (2.0&times;)</option>
+            </select>
+          </div>
+          <p class="field-error" id="err-step2" hidden></p>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="wizard-step" data-step="3" hidden>
+          <p class="wizard-intro">Your fixed monthly commitments. Tap Smart Auto-Allocate for a suggested split, or edit freely.</p>
+          <button type="button" class="btn-secondary" id="btn-smart-allocate">
+            <svg width="18" height="18"><use href="#icon-sparkle"/></svg><span>Smart Auto-Allocate</span>
+          </button>
+          <p class="muted small" style="margin:.4rem 0 .8rem;">Adapts the 50/30/20 rule for renters using your salary and city cost tier.</p>
+
+          <div class="field">
+            <label for="w-rent">House rent &amp; maintenance</label>
+            <input id="w-rent" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="w-utilities">Utility bills <span class="muted small">(electricity, gas, water, Wi-Fi/mobile)</span></label>
+            <input id="w-utilities" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+          </div>
+          <div class="field" id="field-education">
+            <label for="w-education">Education fees <span class="muted small">(tuition, books, transport)</span></label>
+            <input id="w-education" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="w-savings">Mandatory savings / emergency fund</label>
+            <input id="w-savings" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+          </div>
+          <p class="field-error" id="err-step3" hidden></p>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="wizard-step" data-step="4" hidden>
+          <p class="wizard-intro">Here&rsquo;s your cycle summary and daily weekday/weekend targets.</p>
+          <div id="wizard-review" class="ledger-list"></div>
+        </div>
+      </form>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn-ghost" id="wizard-back" hidden>Back</button>
+        <button type="button" class="btn-primary" id="wizard-next">Continue</button>
+        <button type="button" class="btn-primary" id="wizard-finish" hidden>Finish setup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS SHEET ============ -->
+  <div id="sheet-settings" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="overlay-panel sheet-panel">
+      <div class="wizard-head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="icon-btn" id="settings-close" aria-label="Close settings"><svg width="20" height="20"><use href="#icon-close"/></svg></button>
+      </div>
+
+      <div class="settings-group">
+        <label for="theme-select">Appearance</label>
+        <select id="theme-select">
+          <option value="system">Match system</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+
+      <div class="settings-group">
+        <p class="settings-label">Budget profile</p>
+        <p class="muted small" id="settings-profile-summary">&mdash;</p>
+        <button class="btn-secondary full" id="btn-edit-budget">Edit salary, cycle &amp; commitments</button>
+      </div>
+
+      <div class="settings-group">
+        <p class="settings-label">AI Provider &amp; API Key</p>
+        <button class="btn-secondary full" id="btn-settings-ai">Configure Thinking AI (Gemini / OpenAI / Groq)</button>
+      </div>
+
+      <div class="settings-group">
+        <p class="settings-label">Your data</p>
+        <button class="btn-secondary full" id="btn-open-backup">Backup &amp; restore</button>
+      </div>
+
+      <div class="settings-group danger-zone">
+        <p class="settings-label">Danger zone</p>
+        <button class="btn-danger full" id="btn-reset-app">Reset all app data</button>
+      </div>
+
+      <p class="muted small settings-about">SmartCity Budget AI · v2.0.0 · Works offline. Data stays on your device.</p>
+    </div>
+  </div>
+
+  <!-- ============ MANAGE BILLS MODAL ============ -->
+  <div id="modal-bills" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="bills-title">
+    <div class="overlay-panel">
+      <div class="wizard-head">
+        <h2 id="bills-title">Manage bills</h2>
+        <button class="icon-btn" id="bills-close" aria-label="Close"><svg width="20" height="20"><use href="#icon-close"/></svg></button>
+      </div>
+      <div id="bills-edit-list" class="ledger-list"></div>
+      <form id="bill-add-form" class="checklist-add" style="margin-top:.8rem;">
+        <input id="bill-add-name" placeholder="Add another bill (e.g. Water Tanker)" required maxlength="40">
+        <input id="bill-add-day" type="number" min="1" max="31" placeholder="Day" required style="max-width:5.5rem">
+        <button type="submit" class="icon-btn btn-primary" aria-label="Add bill"><svg width="18" height="18"><use href="#icon-plus"/></svg></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ DAY OVERRIDE MODAL ============ -->
+  <div id="modal-day-override" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="day-ov-title">
+    <div class="overlay-panel">
+      <div class="wizard-head">
+        <h2 id="day-ov-title">Customize day budget</h2>
+        <button class="icon-btn" id="day-ov-close" aria-label="Close"><svg width="20" height="20"><use href="#icon-close"/></svg></button>
+      </div>
+      <p class="muted small" id="do-date-label">&mdash;</p>
+      <form id="day-ov-form">
+        <input type="hidden" id="do-date">
+        <div class="field">
+          <label for="do-extra">Extra event allowance (+ or - from standard day)</label>
+          <input id="do-extra" type="number" inputmode="decimal" step="1" placeholder="e.g. 1500 for weekend dinner">
+        </div>
+        <div class="field">
+          <label for="do-note">Note (optional)</label>
+          <input id="do-note" maxlength="60" placeholder="e.g. Family dinner, fuel refill, travel">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="do-clear">Reset day</button>
+          <button type="submit" class="btn-primary">Save day</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ EDIT ITEM MODAL ============ -->
+  <div id="modal-item-edit" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="item-edit-title">
+    <div class="overlay-panel">
+      <div class="wizard-head">
+        <h2 id="item-edit-title">Edit monthly item</h2>
+        <button class="icon-btn" id="item-edit-close" aria-label="Close"><svg width="20" height="20"><use href="#icon-close"/></svg></button>
+      </div>
+      <form id="item-edit-form">
+        <input type="hidden" id="ie-id">
+        <div class="field"><label for="ie-name">Item name</label><input id="ie-name" required maxlength="50"></div>
+        <div class="field"><label for="ie-group">Section</label><select id="ie-group"></select></div>
+        <div class="quick-add-row" style="margin-bottom:.9rem;">
+          <div class="field" style="flex:1;margin:0;"><label for="ie-priority">Priority</label>
+            <select id="ie-priority"><option value="mandatory">Mandatory</option><option value="optional">Optional</option></select>
+          </div>
+          <div class="field" style="flex:1;margin:0;"><label for="ie-frequency">Frequency</label>
+            <select id="ie-frequency"><option value="Daily">Daily</option><option value="Weekly">Weekly</option><option value="Monthly">Monthly</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="ie-cost">Estimated monthly cost</label><input id="ie-cost" type="number" inputmode="decimal" min="0" step="1" required></div>
+        <div class="field" style="display:flex;align-items:center;gap:.6rem;">
+          <input id="ie-included" type="checkbox" style="width:18px;height:18px;accent-color:var(--indigo);">
+          <label for="ie-included" style="margin:0;">Include this item in monthly planned totals</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-danger" id="ie-delete"><svg width="16" height="16"><use href="#icon-trash"/></svg><span>Remove</span></button>
+          <button type="submit" class="btn-primary">Save item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ EDIT TRANSACTION MODAL ============ -->
+  <div id="modal-txn" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="txn-modal-title">
+    <div class="overlay-panel">
+      <div class="wizard-head">
+        <h2 id="txn-modal-title">Edit entry</h2>
+        <button class="icon-btn" id="txn-modal-close" aria-label="Close"><svg width="20" height="20"><use href="#icon-close"/></svg></button>
+      </div>
+      <form id="txn-edit-form">
+        <input type="hidden" id="te-id">
+        <div class="field"><label for="te-item">Item</label><input id="te-item" required maxlength="60"></div>
+        <div class="field"><label for="te-amount">Amount</label><input id="te-amount" type="number" inputmode="decimal" min="0" step="0.01" required></div>
+        <div class="field"><label for="te-category">Category</label><select id="te-category"></select></div>
+        <div class="field"><label for="te-date">Date</label><input id="te-date" type="date" required></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-danger" id="te-delete"><svg width="16" height="16"><use href="#icon-trash"/></svg><span>Delete</span></button>
+          <button type="submit" class="btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ AI SETTINGS & DEEP ADVICE MODAL ============ -->
+  <div id="modal-ai" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="overlay-panel">
+      <div class="wizard-head">
+        <h2 id="ai-modal-title">Thinking AI Settings</h2>
+        <button class="icon-btn" id="ai-modal-close" aria-label="Close"><svg width="20" height="20"><use href="#icon-close"/></svg></button>
+      </div>
+
+      <div class="field">
+        <label for="ai-provider">AI Provider</label>
+        <select id="ai-provider">
+          <option value="gemini">Google Gemini (Thinking API — Recommended)</option>
+          <option value="openai">OpenAI (o3-mini / GPT-4o)</option>
+          <option value="groq">Groq (DeepSeek-R1 / Llama)</option>
+          <option value="openrouter">OpenRouter (DeepSeek-R1 / Claude / Any)</option>
+          <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="ai-model">Model ID</label>
+        <input id="ai-model" list="ai-model-suggestions" placeholder="gemini-3.8-flash">
+        <datalist id="ai-model-suggestions">
+          <option value="gemini-3.8-flash">Gemini 3.8 Flash (Thinking · Recommended)</option>
+          <option value="gemini-4-argon">Gemini 4 Argon (Deep Flagship Reasoning)</option>
+          <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+          <option value="o3-mini">OpenAI o3-mini</option>
+          <option value="gpt-4o-mini">OpenAI gpt-4o-mini</option>
+          <option value="deepseek-r1-distill-llama-70b">Groq DeepSeek-R1 70B</option>
+          <option value="deepseek/deepseek-r1:free">OpenRouter DeepSeek-R1 Free</option>
+        </datalist>
+      </div>
+
+      <div class="field" id="ai-thinking-wrap">
+        <label for="ai-thinking-level">Gemini Thinking Depth</label>
+        <select id="ai-thinking-level">
+          <option value="HIGH">HIGH — Deepest step-by-step financial reasoning</option>
+          <option value="MEDIUM">MEDIUM — Balanced speed &amp; reasoning</option>
+          <option value="LOW">LOW — Fast analysis</option>
+        </select>
+      </div>
+
+      <div class="field" id="ai-endpoint-wrap" hidden>
+        <label for="ai-endpoint">Custom Chat-Completions URL</label>
+        <input id="ai-endpoint" type="url" placeholder="https://your-endpoint/v1/chat/completions">
+      </div>
+
+      <div class="field">
+        <label for="ai-key">API key</label>
+        <input id="ai-key" type="password" placeholder="Paste your Gemini or provider API key" autocomplete="off" spellcheck="false">
+        <p class="muted small">Stored only in this browser&rsquo;s local storage and sent straight from your device to the provider. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a free Gemini key ↗</a></p>
+      </div>
+
+      <div class="field">
+        <label for="ai-focus">Special focus for your plan (optional)</label>
+        <textarea id="ai-focus" rows="2" placeholder="e.g. student budget, vegetarian meals, saving for motorbike, weekend outings..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-save-ai-config">Save settings</button>
+        <button type="button" class="btn-primary" id="btn-generate-ai">
+          <svg width="17" height="17"><use href="#icon-sparkle"/></svg><span>Think &amp; Generate</span>
+        </button>
+      </div>
+      <div id="ai-modal-output" class="ai-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- ============ BACKUP / RESTORE MODAL ============ -->
+  <div id="modal-backup" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="overlay-panel">
+      <div class="wizard-head">
+        <h2 id="backup-title">Backup &amp; restore</h2>
+        <button class="icon-btn" id="backup-close" aria-label="Close"><svg width="20" height="20"><use href="#icon-close"/></svg></button>
+      </div>
+      <p class="muted small">Everything lives only in this browser. Export a backup before clearing your browser data or switching devices.</p>
+      <button class="btn-secondary full" id="btn-export-json">Export full backup (JSON)</button>
+      <button class="btn-secondary full" id="btn-export-csv">Export transactions (CSV)</button>
+      <label class="btn-secondary full file-btn" for="import-file">
+        Import backup (JSON)
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </label>
+      <p class="muted small">Importing a backup replaces all current data on this device. This can&rsquo;t be undone.</p>
+    </div>
+  </div>
+
+  <!-- ============ CONFIRM DIALOG ============ -->
+  <div id="modal-confirm" class="overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="overlay-panel small">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-body" class="muted"></p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="confirm-cancel">Cancel</button>
+        <button class="btn-danger" id="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
